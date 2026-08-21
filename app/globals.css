@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0b2117;
+  --foreground: #f1f5ef;
+  --font-display: "Oswald", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+body {
+  color: var(--foreground);
+  background-color: var(--background);
+  font-family: var(--font-body);
+}
+
+/* Faint horizontal "pitch line" rule used by section dividers and the hero. */
+.pitchline {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(199, 211, 201, 0.35) 15%,
+    rgba(199, 211, 201, 0.35) 85%,
+    transparent
+  );
+}
+
+/* The recurring center-circle ring motif, at whatever size it's placed. */
+.kickoff-ring {
+  border-radius: 9999px;
+  border: 1px solid rgba(199, 211, 201, 0.35);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
